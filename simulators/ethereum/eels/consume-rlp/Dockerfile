@@ -11,7 +11,8 @@ RUN apt-get update && apt-get install -y git isal
 
 # Clone repo and use the default branch if none specified
 RUN eels_repo=https://github.com/ethereum/execution-specs.git; \
-    if [ "$branch" = "devnets/frames/0" ]; then \
+    if [ "$branch" = "devnets/frames/0" ] || \
+       [ "$branch" = "fix/reth-frames-devnet-1-hive-error-mapping" ]; then \
         eels_repo=https://github.com/Soubhik-10/execution-specs.git; \
     fi; \
     git clone --depth 1 "$eels_repo" && \
