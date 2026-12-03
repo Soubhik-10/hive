@@ -197,6 +197,9 @@ if [ "${HIVE_SHARE_SPARSE_TRIE_WITH_BUILDER:-0}" = "1" ]; then
     FLAGS="$FLAGS --engine.share-sparse-trie-with-payload-builder --engine.share-execution-cache-with-payload-builder"
 fi
 
+# Enable experimental snap/2 serving.
+FLAGS="$FLAGS --snap.v2"
+
 # Launch the main client.
 echo "Running reth with flags: $FLAGS"
 $reth node $FLAGS
